@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "网页划线笔记",
+  "version": "0.3.0",
+  "description": "类微信读书的网页划线、书签与问题本，点击图标弹出悬浮问题本，支持按分类导出到 Obsidian 二次学习",
+  "permissions": ["storage", "contextMenus", "activeTab", "scripting", "tabs"],
+  "host_permissions": ["<all_urls>"],
+  "background": {
+    "service_worker": "src/background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["src/content.js"],
+      "css": ["src/content.css", "src/floating-panel.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_title": "网页划线笔记（点击打开问题本）"
+  },
+  "commands": {
+    "wh-highlight": {
+      "suggested_key": { "default": "Ctrl+Shift+H" },
+      "description": "选中文字后划线记录"
+    }
+  }
+}

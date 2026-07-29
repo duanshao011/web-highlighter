@@ -1,0 +1,159 @@
+/* 划线高亮 */
+.wh-highlight {
+  border-radius: 3px !important;
+  cursor: pointer !important;
+  padding: 1px 2px !important;
+  transition: filter .15s !important;
+}
+.wh-highlight:hover {
+  filter: brightness(.95) !important;
+}
+
+/* 选中浮动「划线」按钮 */
+.wh-float-btn {
+  position: fixed !important;
+  z-index: 2147483647 !important;
+  background: #FF2442 !important;
+  color: #fff !important;
+  border: none !important;
+  border-radius: 999px !important;
+  padding: 7px 16px !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  cursor: pointer !important;
+  box-shadow: 0 6px 18px rgba(255, 36, 66, 0.35) !important;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif !important;
+  transition: transform .12s, box-shadow .12s !important;
+}
+.wh-float-btn:hover {
+  transform: translateY(-1px) !important;
+  box-shadow: 0 8px 22px rgba(255, 36, 66, 0.45) !important;
+}
+
+/* 划线记录框 */
+.wh-popover {
+  position: fixed !important;
+  z-index: 2147483647 !important;
+  background: #fff !important;
+  color: #1A1A1A !important;
+  border-radius: 16px !important;
+  padding: 14px !important;
+  width: 320px !important;
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.16) !important;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif !important;
+  font-size: 13px !important;
+  animation: wh-pop-in .16s ease !important;
+}
+@keyframes wh-pop-in {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.wh-pop-quote {
+  background: #F6F6F6 !important;
+  border-left: 3px solid #FF2442 !important;
+  border-radius: 8px !important;
+  padding: 8px 10px !important;
+  color: #555 !important;
+  font-size: 12px !important;
+  line-height: 1.6 !important;
+  max-height: 64px !important;
+  overflow: hidden !important;
+  margin-bottom: 10px !important;
+}
+.wh-pop-cats {
+  display: flex !important;
+  gap: 8px !important;
+  margin-bottom: 10px !important;
+}
+.wh-cat-btn {
+  flex: 1 !important;
+  padding: 8px 0 !important;
+  border: 1px solid #ECECEC !important;
+  border-radius: 999px !important;
+  background: #fff !important;
+  color: #1A1A1A !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  cursor: pointer !important;
+  font-family: inherit !important;
+  transition: all .14s !important;
+}
+.wh-cat-btn:hover {
+  border-color: #FF2442 !important;
+}
+.wh-cat-btn.on {
+  background: #FF2442 !important;
+  border-color: #FF2442 !important;
+  color: #fff !important;
+}
+.wh-pop-note {
+  width: 100% !important;
+  box-sizing: border-box !important;
+  border: 1px solid #ECECEC !important;
+  border-radius: 10px !important;
+  padding: 10px !important;
+  font-size: 13px !important;
+  font-family: inherit !important;
+  min-height: 72px !important;
+  resize: vertical !important;
+  outline: none !important;
+  transition: border-color .14s !important;
+}
+.wh-pop-note:focus {
+  border-color: #FF2442 !important;
+}
+.wh-pop-foot {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  gap: 8px !important;
+  margin-top: 12px !important;
+}
+.wh-pop-foot .wh-cancel {
+  border: none !important;
+  background: transparent !important;
+  color: #9A9A9A !important;
+  font-size: 13px !important;
+  cursor: pointer !important;
+  padding: 6px 10px !important;
+  font-family: inherit !important;
+}
+.wh-pop-foot .wh-cancel:hover {
+  color: #1A1A1A !important;
+}
+.wh-pop-foot .wh-save {
+  border: none !important;
+  background: #FF2442 !important;
+  color: #fff !important;
+  border-radius: 999px !important;
+  padding: 8px 18px !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  cursor: pointer !important;
+  font-family: inherit !important;
+  transition: background .14s !important;
+}
+.wh-pop-foot .wh-save:hover {
+  background: #E61F3C !important;
+}
+
+/* toast */
+.wh-toast {
+  position: fixed !important;
+  left: 50% !important;
+  bottom: 28px !important;
+  transform: translateX(-50%) !important;
+  background: #1A1A1A !important;
+  color: #fff !important;
+  padding: 9px 18px !important;
+  border-radius: 999px !important;
+  font-size: 12px !important;
+  z-index: 2147483647 !important;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25) !important;
+  animation: wh-toast-in .18s ease !important;
+}
+@keyframes wh-toast-in {
+  from { opacity: 0; transform: translate(-50%, 8px); }
+  to { opacity: 1; transform: translate(-50%, 0); }
+}

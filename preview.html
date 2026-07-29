@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>网页划线笔记 · 设计预览</title>
+<style>
+  *{box-sizing:border-box;}
+  body{margin:0;padding:48px 32px 120px;background:#EDEDED;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",sans-serif;color:#1A1A1A;}
+  .wrap{max-width:880px;margin:0 auto;}
+  .hd{margin-bottom:28px;}
+  .hd h1{font-size:22px;font-weight:800;letter-spacing:.5px;margin:0 0 6px;}
+  .hd .sub{color:#9A9A9A;font-size:13px;}
+  .swatch{display:flex;gap:10px;margin-top:14px;}
+  .sw{display:flex;align-items:center;gap:6px;font-size:12px;color:#555;}
+  .sw i{width:16px;height:16px;border-radius:4px;display:inline-block;border:1px solid rgba(0,0,0,.08);}
+  .row{display:flex;gap:28px;align-items:flex-start;flex-wrap:wrap;}
+  .col{flex:1;min-width:300px;}
+  .cap-label{font-size:12px;color:#9A9A9A;margin-bottom:8px;font-weight:600;letter-spacing:.5px;text-transform:uppercase;}
+
+  /* ===== 划线记录框 ===== */
+  .wh-popover{background:#fff;border-radius:16px;padding:14px;width:320px;box-shadow:0 16px 48px rgba(0,0,0,.16);font-size:13px;}
+  .wh-pop-quote{background:#F6F6F6;border-left:3px solid #FF2442;border-radius:8px;padding:8px 10px;color:#555;font-size:12px;line-height:1.6;max-height:64px;overflow:hidden;margin-bottom:10px;}
+  .wh-pop-cats{display:flex;gap:8px;margin-bottom:10px;}
+  .wh-cat-btn{flex:1;padding:8px 0;border:1px solid #ECECEC;border-radius:999px;background:#fff;color:#1A1A1A;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;transition:all .14s;}
+  .wh-cat-btn:hover{border-color:#FF2442;}
+  .wh-cat-btn.on{background:#FF2442;border-color:#FF2442;color:#fff;}
+  .wh-pop-note{width:100%;border:1px solid #ECECEC;border-radius:10px;padding:10px;font-size:13px;font-family:inherit;min-height:72px;resize:vertical;outline:none;}
+  .wh-pop-foot{display:flex;align-items:center;justify-content:flex-end;gap:8px;margin-top:12px;}
+  .wh-pop-foot .wh-cancel{border:none;background:transparent;color:#9A9A9A;font-size:13px;cursor:pointer;padding:6px 10px;font-family:inherit;}
+  .wh-pop-foot .wh-save{border:none;background:#FF2442;color:#fff;border-radius:999px;padding:8px 18px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;}
+
+  /* ===== 问题本面板 ===== */
+  .wh-panel{width:360px;background:#fff;color:#1A1A1A;border-radius:18px;box-shadow:0 16px 48px rgba(0,0,0,.16);overflow:hidden;font-size:13px;display:flex;flex-direction:column;max-height:520px;}
+  .wh-panel-header{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;background:#FF2442;color:#fff;}
+  .wh-panel-title{font-weight:700;font-size:15px;letter-spacing:.5px;}
+  .wh-panel-tools{display:flex;gap:6px;}
+  .wh-panel-tools button{border:none;border-radius:8px;cursor:pointer;font-size:12px;padding:5px 10px;background:rgba(255,255,255,.18);color:#fff;font-family:inherit;}
+  .wh-panel-cats{display:flex;flex-wrap:wrap;gap:6px;padding:12px 14px 0;}
+  .wh-chip{padding:5px 12px;border:1px solid #ECECEC;border-radius:999px;background:#fff;color:#1A1A1A;font-size:12px;font-weight:500;cursor:pointer;font-family:inherit;}
+  .wh-chip.on{background:#FF2442;border-color:#FF2442;color:#fff;}
+  .wh-panel-search{padding:10px 14px;}
+  .wh-panel-search input{width:100%;border:none;background:#F6F6F6;border-radius:10px;padding:8px 12px;font-size:12px;color:#1A1A1A;outline:none;font-family:inherit;}
+  .wh-panel-list{flex:1;overflow-y:auto;padding:4px 14px 8px;}
+  .wh-card{display:flex;border:1px solid #ECECEC;border-radius:12px;margin-bottom:10px;background:#fff;cursor:pointer;overflow:hidden;transition:all .15s;}
+  .wh-card:hover{border-color:#FFD0D6;box-shadow:0 6px 20px rgba(255,36,66,.10);transform:translateY(-1px);}
+  .wh-card-bar{width:4px;flex:0 0 4px;}
+  .wh-card-body{flex:1;padding:10px 12px;min-width:0;}
+  .wh-card-top{display:flex;align-items:center;gap:6px;margin-bottom:6px;}
+  .wh-tag{font-size:11px;font-weight:600;padding:2px 8px;border:1px solid;border-radius:999px;line-height:1.5;}
+  .wh-kind{margin-left:auto;font-size:11px;color:#9A9A9A;}
+  .wh-card-text{color:#1A1A1A;line-height:1.6;font-size:13px;}
+  .wh-card-note{margin-top:6px;padding:7px 10px;background:#FFF0F2;border-radius:8px;color:#7A1A2A;font-size:12px;line-height:1.5;}
+  .wh-card-src{margin-top:6px;font-size:11px;color:#9A9A9A;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .wh-card-del{margin-left:auto;border:none;background:transparent;color:#C8C8C8;font-size:15px;line-height:1;cursor:pointer;padding:0 4px;border-radius:6px;font-family:inherit;transition:all .14s;}
+  .wh-card-del:hover{color:#FF2442;background:#FFF0F2;}
+  .wh-panel-foot{padding:10px 14px;border-top:1px solid #ECECEC;font-size:11px;color:#9A9A9A;text-align:center;}
+
+  /* ===== 胶囊 ===== */
+  .wh-capsule{position:fixed;right:28px;bottom:28px;display:flex;align-items:center;gap:8px;padding:10px 18px;background:#FF2442;color:#fff;border-radius:999px;box-shadow:0 8px 24px rgba(255,36,66,.40);font-size:13px;font-weight:600;cursor:pointer;line-height:1;}
+  .wh-cap-dot{width:8px;height:8px;border-radius:50%;background:#fff;animation:pulse 2s ease-in-out infinite;}
+  @keyframes pulse{0%,100%{opacity:1;}50%{opacity:.5;}}
+  .wh-cap-text b{font-weight:800;}
+
+  .hl{background:#FFE0E5;border-radius:3px;padding:1px 2px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hd">
+    <h1>网页划线笔记 · 小红书编辑杂志风</h1>
+    <div class="sub">红 #FF2442 · 白 · 黑 #1A1A1A ｜ 分类：有疑问 / 新知识 / 再理解（平铺，非下拉）</div>
+    <div class="swatch">
+      <span class="sw"><i style="background:#FF2442"></i>主色</span>
+      <span class="sw"><i style="background:#1A1A1A"></i>墨黑</span>
+      <span class="sw"><i style="background:#fff"></i>纸白</span>
+      <span class="sw"><i style="background:#FFE0E5"></i>有疑问</span>
+      <span class="sw"><i style="background:#F0F0F0"></i>新知识</span>
+      <span class="sw"><i style="background:#FFD0D6"></i>再理解</span>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col">
+      <div class="cap-label">划线记录框（选中文字后弹出）</div>
+      <div class="wh-popover">
+        <div class="wh-pop-quote">认知升级不是知道更多，而是把知道的东西<span class="hl">用起来</span>。</div>
+        <div class="wh-pop-cats">
+          <button class="wh-cat-btn on">有疑问</button>
+          <button class="wh-cat-btn">新知识</button>
+          <button class="wh-cat-btn">再理解</button>
+        </div>
+        <textarea class="wh-pop-note" placeholder="记下你的思考…">为什么知道却做不到？</textarea>
+        <div class="wh-pop-foot">
+          <button class="wh-cancel">取消</button>
+          <button class="wh-save">记入问题本</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="col">
+      <div class="cap-label">问题本面板（点胶囊展开）</div>
+      <div class="wh-panel">
+        <div class="wh-panel-header">
+          <span class="wh-panel-title">问题本</span>
+          <div class="wh-panel-tools"><button>导出</button><button>✕</button></div>
+        </div>
+        <div class="wh-panel-cats">
+          <button class="wh-chip on">全部</button>
+          <button class="wh-chip">有疑问</button>
+          <button class="wh-chip">新知识</button>
+          <button class="wh-chip">再理解</button>
+        </div>
+        <div class="wh-panel-search"><input placeholder="搜索划线 / 笔记…"></div>
+        <div class="wh-panel-list">
+          <div class="wh-card">
+            <div class="wh-card-bar" style="background:#FF2442"></div>
+            <div class="wh-card-body">
+              <div class="wh-card-top"><span class="wh-tag" style="color:#FF2442;border-color:#FF2442">有疑问</span><button class="wh-card-del" title="删除">✕</button></div>
+              <div class="wh-card-text">认知升级不是知道更多，而是把知道的东西用起来。</div>
+              <div class="wh-card-note">为什么知道却做不到？</div>
+              <div class="wh-card-src">深度工作 · 第三章</div>
+            </div>
+          </div>
+          <div class="wh-card">
+            <div class="wh-card-bar" style="background:#1A1A1A"></div>
+            <div class="wh-card-body">
+              <div class="wh-card-top"><span class="wh-tag" style="color:#1A1A1A;border-color:#1A1A1A">新知识</span><button class="wh-card-del" title="删除">✕</button></div>
+              <div class="wh-card-text">系统思考是看见整体而非局部，看见关系而非事物。</div>
+              <div class="wh-card-src">第五项修炼</div>
+            </div>
+          </div>
+          <div class="wh-card">
+            <div class="wh-card-bar" style="background:#FF2442"></div>
+            <div class="wh-card-body">
+              <div class="wh-card-top"><span class="wh-tag" style="color:#FF2442;border-color:#FF2442">再理解</span><button class="wh-card-del" title="删除">✕</button></div>
+              <div class="wh-card-text">真正的学习发生在行为改变之后，而非信息获取之时。</div>
+              <div class="wh-card-note">和「认知升级」那条呼应</div>
+              <div class="wh-card-src">学习之道</div>
+            </div>
+          </div>
+        </div>
+        <div class="wh-panel-foot">共 3 条 · 拖动标题可移动</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="wh-capsule">
+  <span class="wh-cap-dot"></span>
+  <span class="wh-cap-text">问题本 <b>3</b></span>
+</div>
+</body>
+</html>
