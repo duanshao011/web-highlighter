@@ -1,7 +1,9 @@
 // ============================================================
-// 网页划线笔记 - content script（经典脚本，依赖已内联）
+// 网页划线笔记 v0.3 - content script（依赖已内联）
 // 小红书编辑杂志风：红 #FF2442 / 白 / 黑 #1A1A1A
+// 改动：胶囊默认隐藏、有关闭按钮
 // ============================================================
+console.log('[网页划线笔记 v0.3] content script 已加载，默认隐藏胶囊');
 
 // --- 分类（原 lib/categories.js）---
 const DEFAULT_CATEGORIES = [
@@ -907,6 +909,12 @@ async function restore() {
   }
 }
 
-restore();
-// 默认不显示胶囊，只有用户点击扩展图标才在当前页打开问题本
-ensureCapsule();
+// 延迟初始化，避免干扰页面加载
+function safeInit() {
+  try {
+    if (!document.body) { setTimeout(safeInit, 100); return; }
+    restore().catch(err => console.warn('[划线笔记] restore 失败:', err));
+    ensureCapsule().catch(err => console.warn('[划线笔记] ensureCapsule 失败:', err));
+  } catch (e) { console.warn('[划线笔记] 初始化失败:', e); }
+}
+requestAnimationFrame(() => requestAnimationFrame(safeInit));

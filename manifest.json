@@ -1,6 +1,6 @@
 {
   "manifest_version": 3,
-  "name": "网页划线笔记",
+  "name": "网页划线笔记 v0.3",
   "version": "0.3.0",
   "description": "类微信读书的网页划线、书签与问题本，点击图标弹出悬浮问题本，支持按分类导出到 Obsidian 二次学习",
   "permissions": ["storage", "contextMenus", "activeTab", "scripting", "tabs"],
